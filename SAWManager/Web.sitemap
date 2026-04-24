@@ -1,0 +1,21 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<siteMap xmlns="http://schemas.microsoft.com/AspNet/SiteMap-File-1.0" >
+    <siteMapNode url="~/Default.aspx" title="SAWManager"  description="SAWManager Home">
+      <siteMapNode title="Tasks"  description="Manage Tasks" >
+        <siteMapNode url="~/TaskPage.aspx" title="Task Page"  description="Current tasks" />
+        <siteMapNode url="~/TaskManager.aspx" title="Task Manager"  description="View all tasks(for Edit\Delete)" />
+        <siteMapNode url="~/TaskEditor.aspx" title="Task Editor"  description="Add\Edit tasks" />
+      </siteMapNode>
+      <siteMapNode title="Shares"  description="Manage shares portfolio n watchlist" >
+        <siteMapNode url="~/Portfolio.aspx" title="Portfolio"  description="Shares Portfolio" />
+        <siteMapNode url="~/WatchList.aspx" title="Watchlist"  description="Shares Watchlist" />
+      </siteMapNode>
+      <siteMapNode title="Contacts"  description="Manage contacts info" >
+        <siteMapNode url="~/Contacts.aspx" title="Contacts"  description="Manage contacts(Edit\Delete)" />
+        <siteMapNode url="~/EditContacts.aspx" title="Contacts Editor"  description="Add\Edit Contacts" />
+      </siteMapNode>
+      <siteMapNode url="~/About.aspx" title="About"  description="About SAWManager" />
+      <siteMapNode url="~/Help.aspx" title="Help"  description="Help pages" />
+      <siteMapNode url="~/ContactsUs.aspx" title="Contact Us"  description="Contact Us page" />
+    </siteMapNode>
+</siteMap>

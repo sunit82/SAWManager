@@ -1,0 +1,174 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="MasterPage.master.cs" Inherits="SAWManager.MasterPage" %>
+
+<%@ Register Assembly="AjaxControlToolkit" Namespace="AjaxControlToolkit" TagPrefix="act" %>
+
+<%@ Register Src="uc/Search.ascx" TagName="Search" TagPrefix="uc1" %>
+<%@ Register Src="uc/DateNSummary.ascx" TagName="DateNSummary" TagPrefix="uc2" %>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" >
+<head id="Head1" runat="server">
+    <title>SAWManager</title>
+    <link rel="Stylesheet" type="text/css" href="default.css" />
+    <link rel="stylesheet" type="text/css" href="history/history.css" />
+    <link rel="shortcut icon" href="http://www.sawinfotech.com/favicon.ico" type="image/x-icon" />
+    
+    <script type="text/javascript" src="js/AC_OETags.js" language="javascript"></script>
+
+    <!--  BEGIN Browser History required section -->
+    <script type="text/javascript" src="history/history.js" language="javascript"></script>
+    <!--  END Browser History required section -->
+
+     
+    <script language="JavaScript" type="text/javascript">
+    <!--
+    // -----------------------------------------------------------------------------
+    // Globals
+    // Major version of Flash required
+    var requiredMajorVersion = 9;
+    // Minor version of Flash required
+    var requiredMinorVersion = 0;
+    // Minor version of Flash required
+    var requiredRevision = 28;
+    // -----------------------------------------------------------------------------
+    // -->
+    </script>
+    <style type="text/css">
+    .WaterMark
+    {
+    	color:Gray;
+    }
+    </style>
+</head>
+<body>
+    <form id="form1" runat="server">
+    <act:ToolkitScriptManager ID="ToolkitScriptManager1" runat="server">
+    </act:ToolkitScriptManager>
+    
+    <!-- start header -->
+    <div id="header">
+        <div id="logo">
+            <h2>
+                <a href="Default.aspx">SAWManager</a>
+                <asp:Label ForeColor="Red" ID="lblBeta" runat="server" Text="(beta)"></asp:Label>
+            </h2>
+        </div>
+        <div id="menu">
+            <asp:BulletedList DisplayMode="LinkButton" ID="mainMenu" runat="server" OnClick="mainMenu_Click">
+                <asp:ListItem Text="Home" Value="Default.aspx"></asp:ListItem>
+                <asp:ListItem Text="Tasks" Value="TaskPage.aspx"></asp:ListItem>
+                <asp:ListItem Text="Contacts" Value="Contacts.aspx"></asp:ListItem>
+                <asp:ListItem Text="Shares" Value="Portfolio.aspx"></asp:ListItem>
+                <asp:ListItem Text="About" Value="About.aspx"></asp:ListItem>
+            </asp:BulletedList>
+        </div>
+        
+    </div>
+    <!-- end header -->
+     <!-- start page -->
+    <center>
+    <asp:Label ID="lblBetaWarning" ForeColor="Red" runat="server" Text="!!! This is the beta version. All features work in demo mode. !!!"></asp:Label>
+    <asp:Label ID="lblError" ForeColor="Red" runat="server" Text=""></asp:Label>
+    </center>
+    <div id="page">
+        <!-- start content -->
+        <div id="content">
+            
+            <table width="100%" border="0" cellspacing="0">
+                <tr>
+                    <td style="width: 149px;" rowspan="2" valign="top">
+                        <uc2:DateNSummary ID="DateNSummary1" runat="server" />
+                    </td>
+                    <td valign="top" class="post">
+                        <div class="post">
+                            <div class="title">
+                                <h1>
+                                    <asp:Label ID="lblPageTitle" runat="server" Text="Page title"></asp:Label>
+                                </h1>
+                            </div>                            
+                            <div class="entry">
+                                <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server">
+                                </asp:ContentPlaceHolder>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="post">&nbsp;
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <div id="myPopup" style="width:250px; visibility: hidden; position: absolute; border:solid 0px red;">
+        <table cellpadding="0" cellspacing="0" border="0" width="100%" >             
+            <tr >
+                <td style="background:url(tip_balloon/lt.gif) no-repeat bottom;">
+                      
+                </td>
+                <td style="background:url(tip_balloon/t.gif) repeat-x center bottom;">
+                    &nbsp;
+                </td>
+                <td style="background:url(tip_balloon/rt.gif) no-repeat left bottom;">
+                 
+                </td>                
+            </tr>            
+            <tr>
+                <td style="background:url(tip_balloon/l.gif) repeat-y;">
+                 &nbsp;
+                </td>
+                <td style="background:#FFFBCC;">
+                    <div id="myPopupContent">
+                    </div>
+                </td>
+                <td style="background:url(tip_balloon/r.gif) repeat-y; width:6px; vertical-align:top; padding-left:5px;"> 
+                <img src="tip_balloon/stemr.gif" alt="" />
+                </td>
+            </tr>
+            <tr>
+                <td style="background:url(tip_balloon/lb.gif) no-repeat;">
+                 
+                </td>
+                <td style="background:url(tip_balloon/b.gif) repeat-x;">&nbsp;
+                </td>
+                <td style="background:url(tip_balloon/rb.gif) no-repeat;"> 
+                
+                </td>
+            </tr>
+        </table>
+        </div>
+        <!-- end content -->
+        <!-- start sidebar -->
+        <div id="sidebar">
+            <uc1:Search ID="Search1" runat="server" />
+            <asp:ContentPlaceHolder ID="ContentPlaceHolder2" runat="server">
+            </asp:ContentPlaceHolder>
+            <br />
+            <div style="border:solid 1px #F8F8F8; background:#F8F8F8; height:250px; font-size:11px; color:#DEDEDE;">
+                <center>ADVERTISEMENTS</center><br />
+                &nbsp;</div>             
+        </div>
+        <!-- end sidebar -->
+        <br />
+    </div>
+    <!-- end page -->
+    <!-- start footer -->
+    <br />
+    <div id="footer">
+        <p>
+            SAWManager &copy; copyrights &nbsp;&nbsp;&nbsp; www.sawinfotech.com
+        </p>
+        <div style="text-align: center; padding-left:20px;">&nbsp;|
+            <a href="Help.aspx">Help</a>&nbsp;|            
+            <a href="SiteMap.aspx">SiteMap</a>&nbsp;|              
+            <a href="ContactUs.aspx">Contact us</a>&nbsp;| 
+            <a href="http://www.sawinfotech.com/Disclaimer.aspx">T & C</a>&nbsp;|
+            <a href="http://www.sawinfotech.com/Privacy.aspx">Privacy</a>&nbsp;|   
+            <a href="http://www.sawinfotech.com">sawinfotech</a>&nbsp;|
+        </div>
+    </div>
+    <!-- end footer -->
+   
+    </form>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<?xml version="1.0" standalone="yes"?>
+<watchlist xmlns="http://tempuri.org/watchlist.xsd">
+  <xs:schema id="watchlist" targetNamespace="http://tempuri.org/watchlist.xsd" xmlns:mstns="http://tempuri.org/watchlist.xsd" xmlns="http://tempuri.org/watchlist.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" attributeFormDefault="qualified" elementFormDefault="qualified">
+    <xs:element name="watchlist" msdata:IsDataSet="true" msdata:UseCurrentLocale="true">
+      <xs:complexType>
+        <xs:choice minOccurs="0" maxOccurs="unbounded">
+          <xs:element name="WatchList">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element name="Code" type="xs:string" minOccurs="0" />
+                <xs:element name="BuyAlert" type="xs:integer" minOccurs="0" />
+                <xs:element name="SellAlert" type="xs:integer" minOccurs="0" />
+              </xs:sequence>
+            </xs:complexType>
+          </xs:element>
+        </xs:choice>
+      </xs:complexType>
+    </xs:element>
+  </xs:schema>
+  <WatchList>
+    <Code>HDIL</Code>
+    <BuyAlert>310</BuyAlert>
+    <SellAlert>360</SellAlert>
+  </WatchList>
+  <WatchList>
+    <Code>IDEA</Code>
+    <BuyAlert>55</BuyAlert>
+    <SellAlert>63</SellAlert>
+  </WatchList>
+  <WatchList>
+    <Code>SUZLON</Code>
+    <BuyAlert>68</BuyAlert>
+    <SellAlert>78</SellAlert>
+  </WatchList>
+</watchlist>
