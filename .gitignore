@@ -1,0 +1,6 @@
+.vs
+packages
+SAWManager/obj
+SAWManager/bin
+SAWManager/Properties/PublishProfiles
+SAWManager/.vs/
